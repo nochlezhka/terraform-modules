@@ -82,7 +82,7 @@ s3fs ${s3_data} "$${s3_data_folder}" \
     -o use_path_request_style \
     -o allow_other
 
-mkdir -p "$${s3_data_folder}/uploads" "$${s3_data_folder}/certbot" "$${s3_data_folder}/letsencrypt"
+mkdir -p "$${s3_data_folder}/uploads" "$${s3_data_folder}/caddy"
 
 sudo chown -R ubuntu:ubuntu "$${app_root_folder}"
 
@@ -253,26 +253,16 @@ export MKS_SUPPORT_EMAIL="${support_email}"
 docker-compose up fluentbit -d
 sleep 5
 
-if [[ "${nginx_mode}" == "https" ]]; then
-    export NGINX_MODE=https_init
-
-    docker-compose up nginx -d
-    docker-compose --profile certbot up -d
-    sleep 60
-
-    export NGINX_MODE=https
-    if [[ "${external_db}" == true ]]; then
-      docker-compose --profile certbot up -d
-    else
-      docker-compose --profile certbot --profile=local up -d
-    fi
+if [[ "${caddy_mode}" == "https" ]]; then
+    export CADDY_MODE=https
 else
-    export NGINX_MODE=http
-    if [[ "${external_db}" == true ]]; then
-      docker-compose up -d
-    else
-      docker-compose --profile=local up -d
-    fi
+    export CADDY_MODE=http
+fi
+
+if [[ "${external_db}" == true ]]; then
+    docker-compose up -d
+else
+    docker-compose --profile=local up -d
 fi
 
 sleep 30

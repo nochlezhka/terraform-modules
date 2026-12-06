@@ -147,7 +147,9 @@ module "mks_vm" {
       trusted_hosts = var.mks_options["trusted_hosts"],
       domain        = var.mks_options["domain"],
       support_email = var.mks_options["support_email"],
-      nginx_mode    = var.mks_options["nginx_mode"],
+
+      # NOTE: nginx_mode is a deprecated alias of caddy_mode, kept for backward compatibility
+      caddy_mode =lookup(var.mks_options, "caddy_mode", lookup(var.mks_options, "nginx_mode", "http")),
 
       lockbox_secret_name = module.mks_secrets.name,
       sa_name             = module.iam_accounts["mks"].name,

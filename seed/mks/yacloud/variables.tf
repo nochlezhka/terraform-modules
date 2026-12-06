@@ -162,7 +162,7 @@ variable "mks_options" {
     trusted_hosts = "^your\\.domain$"
     domain        = "mydomain.com"
     support_email = "support@mydomain.com"
-    nginx_mode    = "http"
+    caddy_mode    = "http"
 
     timezone                 = "Etc/GMT-3"
     symfony_debug            = 1
