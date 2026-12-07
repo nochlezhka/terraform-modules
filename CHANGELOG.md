@@ -1,3 +1,7 @@
+## v0.48.0 - 2026-12-07
+### Features
+- 43afcf4 feat(mks/yacloud): switch from nginx+certbot to caddy ([#57](https://github.com/nochlezhka/terraform-modules/pull/57))
+
 ## v0.47.0 - 2026-08-29
 ### Chores
 - e8b1a66 chore(deps): bump hashicorp/setup-terraform from 3 to 4 ([#54](https://github.com/nochlezhka/terraform-modules/pull/54))
